@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中文检索词对照表 · 罕见病数据导航</title>
+<meta name="description" content="只做一件事：把中文病名换成能用的英文检索词">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="search.html">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html" class="active">对照表</a></li>
+      <li><a href="phenotype.html">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html">生信</a></li>
+      <li><a href="about.html">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / <b>中文检索词对照表</b></div>
+    <h1><span class="num">03</span>中文检索词对照表</h1>
+    <p>只做一件事：把中文病名换成能用的英文检索词</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="index">
+<p class="lead">这张表<b>不含任何临床数据</b>——没有患病率、没有症状、没有治疗建议。它只有四列：中文名、英文名、致病基因、所属系统，用途单一：让你在英文库里搜得下去。共 <b id="idxCount">—</b> 条，其中 <b>217 条</b>对应中国罕见病目录（两批 207 种及其常见分型），其余 <b>215 条</b>取自 Orphanet 与 OMIM 中临床较常遇到、但未进入中国目录的病种——两批目录只有 207 种，而 Orphanet 收录了 6,659 种，临床实际遇到的远不止目录范围。</p>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+    <input type="text" id="idxSearch" placeholder="筛选：中文 / 英文 / 基因，例如 肌 / dystrophy / DMD" style="max-width:360px">
+    <label class="small" style="display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;margin-left:auto">
+      <input type="checkbox" id="idxOnlyCat" style="margin:0;width:auto"> 仅看中国目录相关
+    </label>
+    <span class="small" style="white-space:nowrap;min-width:96px;text-align:right">共 <b id="idxShown" style="color:var(--green)">0</b> 条</span>
+  </div>
+  <div id="idxCats" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"></div>
+
+  <div class="tw scroll">
+    <table id="idxTable">
+      <thead>
+        <tr>
+          <th style="width:20%">中文名</th>
+          <th style="width:26%">英文名（检索用）</th>
+          <th style="width:20%">致病基因 / 位点</th>
+          <th style="width:12%">所属系统</th>
+          <th style="width:10%">中国目录</th>
+          <th style="width:8%">检索</th>
+        </tr>
+      </thead>
+      <tbody id="idxBody"></tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:12px">基因符号按 HGNC 现行规范书写（人类基因全大写、斜体）。2023 年前后有一批符号被更名，表中用「旧 XXX」标出曾用名，用旧名检索同样能命中。一个病对应多个基因时，列出最常见的致病基因，不代表全部。若表中没有你要的病，直接去 <a href="search.html">检索台</a> 输入英文名，同样能生成全部链接。</p>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

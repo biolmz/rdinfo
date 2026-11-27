@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>罕见病数据导航 · 不建库，只做通往权威源的中文入口</title>
+<meta name="description" content="罕见病数据导航：不存储疾病数据，实时链接 Orphanet、OMIM、GeneReviews、ClinVar、HPO 等权威数据库，提供中文检索词转换、表型谱浏览器与临床计算小工具。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="eyebrow">Rare Disease Data Navigator · 不存储数据的中文入口</div>
+    <h1 class="title">罕见病数据导航</h1>
+    <p class="subtitle">本站<b>不建数据库、不复制病例、不产出医学结论</b>。它只做一件事：把中文病名、基因符号与编号，翻译成能直接命中 <b>Orphanet / OMIM / GeneReviews / ClinVar / HPO</b> 等权威源的检索式，并把结果摆在你面前。</p>
+    <div class="stats">
+      <div class="stat"><div class="n">207<small>种</small></div><div class="l">中国罕见病目录收录</div></div>
+      <div class="stat"><div class="n">6,659<small>种</small></div><div class="l">Orphanet 疾病条目（实时）</div></div>
+      <div class="stat"><div class="n">20<small>个</small></div><div class="l">外部权威数据源</div></div>
+      <div class="stat"><div class="n">0<small>条</small></div><div class="l">本站自有的疾病记录</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="search.html">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html">对照表</a></li>
+      <li><a href="phenotype.html">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html">生信</a></li>
+      <li><a href="about.html">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+<section style="padding-top:36px">
+
+  <div class="home-h">从这里开始</div>
+  <form class="home-search" action="search.html" method="get">
+    <input name="q" type="text" placeholder="输入中文病名、英文名、基因符号或编号 —— 例如 马方综合征 / FBN1 / ORPHA:558" autocomplete="off" spellcheck="false">
+    <button type="submit">检索</button>
+  </form>
+  <p class="small" style="margin-bottom:22px">提交后跳到检索台：先补英文名与致病基因，再实时拉一份基因与疾病概览，最后生成通往 10 个以上数据库的直达链接。</p>
+
+  <div class="steps">
+    <div class="step"><div class="sn">第一步</div><div class="st">把中文换成检索词</div><div class="sd">中文名在这里唯一的作用是「换一个能命中的英文词」。换完之后的检索全在原始库进行。</div><a href="glossary.html">对照表 →</a></div>
+    <div class="step"><div class="sn">第二步</div><div class="st">按目的挑库，不按名气</div><div class="sd">搞懂这个病去 GeneReviews，查变异去 ClinVar，找病例去 Orphanet，看政策去中国资源页。</div><a href="sources.html">数据源地图 →</a></div>
+    <div class="step"><div class="sn">第三步</div><div class="st">要数据就往生信走</div><div class="sd">有了基因符号，再往下一层就是坐标、变异位点与别人的测序数据集。这条链在生信页一次走完。</div><a href="bioinformatics.html">生信分析 →</a></div>
+  </div>
+
+  <div class="home-h">板块导航</div>
+  <div class="entries">
+    <a class="entry" href="search.html">
+      <div class="n">01</div>
+      <div class="t">统一检索台<span class="arr">→</span></div>
+      <div class="d">中文名自动补上英文名与致病基因，并实时拉取基因位置、OMIM 编号、疾病定义与 HPO 表型条数，一次生成全库直达链接。</div>
+      <div class="m">10+ 个库并行 · 实时概览</div>
+    </a>
+    <a class="entry" href="sources.html">
+      <div class="n">02</div>
+      <div class="t">数据源地图<span class="arr">→</span></div>
+      <div class="d">20 个权威库与实时接口的定位、主管机构、语言与收录范围。按「我想知道什么」分组，不按名气排。</div>
+      <div class="m">20 个外部源</div>
+    </a>
+    <a class="entry" href="glossary.html">
+      <div class="n">03</div>
+      <div class="t">中文检索词对照表<span class="arr">→</span></div>
+      <div class="d">432 条罕见病的中文名、英文名、致病基因与所属系统，覆盖中国目录 207 种及其常见分型与其他高频病种。</div>
+      <div class="m">432 条术语</div>
+    </a>
+    <a class="entry" href="phenotype.html">
+      <div class="n">04</div>
+      <div class="t">表型谱浏览器<span class="arr">→</span></div>
+      <div class="d">输入 OMIM 或 ORPHA 编号，实时从 HPO 官方接口取表型谱，按 13 个系统分组并标注文献频率。</div>
+      <div class="m">实时接口 · 不缓存</div>
+    </a>
+    <a class="entry" href="tools.html">
+      <div class="n">05</div>
+      <div class="t">小工具<span class="arr">→</span></div>
+      <div class="d">患病率换算、遗传再发风险、HGVS 命名校验、HPO 术语查询、就诊资料清单。全部本地计算。</div>
+      <div class="m">5 个工具</div>
+    </a>
+    <a class="entry" href="china.html">
+      <div class="n">06</div>
+      <div class="t">中国本土资源<span class="arr">→</span></div>
+      <div class="d">罕见病目录两批 207 种的政策脉络、诊疗指南、协作网与可用的中文站点。</div>
+      <div class="m">官方口径</div>
+    </a>
+    <a class="entry wide" href="bioinformatics.html">
+      <div class="n">07 · 新增</div>
+      <div class="t">生信分析<span class="arr">→</span></div>
+      <div class="d">基因与变异速查（Ensembl 实时解析）、批量基因注释与 BED 导出、表型清单构建、GEO / SRA / GSA 等测序仓库检索式生成，三张表共 26 个入口。</div>
+      <div class="m">实时解析 · 5 个工具 · 26 个入口</div>
+    </a>
+  </div>
+
+  <div class="points">
+    <div class="point">
+      <div class="ph"><i></i>为什么不建库</div>
+      <p>疾病知识由 Orphanet、OMIM、NCBI 这些机构维护，有人署名、有更新日期、有版本可追溯。任何二手镜像都会在某一天悄悄过期，而使用者不会收到通知。</p>
+    </div>
+    <div class="point">
+      <div class="ph"><i></i>为什么先解决中文</div>
+      <p>中文用户卡住的往往不是「查不到」，而是「不知道该搜什么词」。把中文病名换成英文检索词，后面的路就通了——这也是本站唯一在本地维护的数据。</p>
+    </div>
+    <div class="point">
+      <div class="ph"><i></i>哪些内容这里没有</div>
+      <p>诊断结论、用药剂量、预后判断、患者病例。这些都需要临床判断，不属于一个检索层能承担的范围。看到的信息一律以原始数据库为准。</p>
+    </div>
+  </div>
+
+  <div class="home-note">
+    本站为纯静态页面，无服务器、无 Cookie、无第三方统计脚本；除表型谱、HPO 术语查询、生信速查、检索台实时概览四处直连 HPO / Ensembl / MyGene / MyDisease 官方接口外，不产生任何网络请求。
+    内容仅供医学信息检索与学习参考，<b style="color:var(--red)">不构成医疗建议、诊断或治疗方案</b>。
+    <a href="about.html">完整边界说明 →</a>
+  </div>
+
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/nav.js"></script>
+</body>
+</html>

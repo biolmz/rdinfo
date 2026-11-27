@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>统一检索台 · 罕见病数据导航</title>
+<meta name="description" content="中文病名 / 英文病名 / 基因符号 / ORPHA 号 / OMIM 号 / HPO 编号">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="search.html" class="active">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html">对照表</a></li>
+      <li><a href="phenotype.html">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html">生信</a></li>
+      <li><a href="about.html">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / <b>统一检索台</b></div>
+    <h1><span class="num">01</span>统一检索台</h1>
+    <p>中文病名 / 英文病名 / 基因符号 / ORPHA 号 / OMIM 号 / HPO 编号</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="search">
+<p class="lead">大多数中文用户卡在第一步——<b>不知道这个病的英文名怎么写</b>，于是搜不到任何东西。把中文名丢进来，这里会自动补上英文名与致病基因，<b>同时向 MyGene.info 与 MyDisease.info 拉一份实时概览</b>（基因位置、OMIM 编号、疾病定义、HPO 表型条数），再一次性生成通往 10 个以上数据库的直达链接。</p>
+
+  <div class="searchbox">
+    <div class="search-row">
+      <input id="q" type="text" placeholder="例如：马方综合征 / Marfan / FBN1 / ORPHA:558 / 154700" autocomplete="off" spellcheck="false">
+      <button class="btn-search" id="btnSearch">检索</button>
+    </div>
+    <div class="search-hint">
+      <span class="small" style="letter-spacing:.06em">快速试试：</span>
+      <span class="chip" data-q="马方综合征">马方综合征</span>
+      <span class="chip" data-q="脊髓性肌萎缩症">脊髓性肌萎缩症</span>
+      <span class="chip" data-q="结节性硬化症">结节性硬化症</span>
+      <span class="chip" data-q="法布雷病">法布雷病</span>
+      <span class="chip" data-q="FBN1">FBN1</span>
+      <span class="chip" data-q="ORPHA:558">ORPHA:558</span>
+      <span class="chip" data-q="154700">154700</span>
+      <span class="chip" data-q="HP:0001250">HP:0001250</span>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="empty">在上方输入任意病名、基因或编号，这里会生成实时概览与直达链接。<br><span class="small">不输入也可以——直接往下看《数据源地图》，按“我想查什么”找对应的库。</span></div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/hp-zh.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

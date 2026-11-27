@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生信分析 · 罕见病数据导航</title>
+<meta name="description" content="罕见病相关的生信数据入口：GEO/SRA/ENA 测序数据、Ensembl/UCSC 基因组浏览器、ClinVar/gnomAD 变异库，以及基因速查、变异注释、数据集检索式生成三个实时工具。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="search.html">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html">对照表</a></li>
+      <li><a href="phenotype.html">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html" class="active">生信</a></li>
+      <li><a href="about.html">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / <b>生信分析</b></div>
+    <h1><span class="num">07</span>生信分析</h1>
+    <p>从“一组症状”走到“这个病的测序数据”：先建表型清单，再定位基因，然后查变异，最后找数据集。五个工具里三个实时调 Ensembl 与 HPO 官方接口，下面三张表是数据仓库与共享平台的入口。</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="bio">
+
+  <p class="lead">罕见病做生信有个固定路径：<b>病名 → 致病基因 → 已知变异 → 别人的测序数据</b>。这条路上的每一站都有成熟公共库，但入口分散、术语门槛高。这一页把四个环节串起来，能查的直接查，查不了的给到深链。</p>
+
+  <!-- 工具区 -->
+  <div class="tools-grid" style="margin-bottom:32px">
+
+    <div class="tool full">
+      <div class="tool-h"><h3>表型清单构建器</h3><span class="no">HPO · 本地 18,988 条中文术语</span></div>
+      <div class="tool-b">
+        <p class="desc">表型驱动分析的起点不是病名，而是 HPO 编号清单。这里把「症状」整理成 Exomiser、LIRICAL、GeneMatcher、PhenomeCentral 都能直接吃的输入格式。中文在本地术语库匹配、不出浏览器，英文走 HPO 官方接口。</p>
+        <div class="two-col" style="gap:18px">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;gap:8px">
+              <input type="text" id="hpIn" placeholder="癫痫 / 主动脉扩张 / seizure" spellcheck="false">
+              <button class="btn" id="hpGo" style="white-space:nowrap">搜索</button>
+            </div>
+            <div id="hpSug" class="out" style="min-height:132px;max-height:250px;overflow:auto"><span class="k">输入中文表型词（如「白内障」）在本地 18,988 条 HPO 中文术语中检索；输入英文（如 cataract）则实时调 HPO 官方接口，可看到定义与下位术语数。</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="fl" style="margin:0">已选 <b id="hpCount" style="color:var(--green);font-size:12px">0</b> 条<span style="color:var(--ink-3);font-weight:400;letter-spacing:0;margin-left:7px">自动存在本机</span></span>
+              <button class="btn ghost mini" id="hpClear">清空</button>
+            </div>
+            <div id="hpList" class="out" style="min-height:132px;max-height:250px;overflow:auto"><span class="k">还没有添加术语。搜索结果里点「＋」即可加入。</span></div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button class="btn mini" id="hpCopyId">复制 HPO 列表</button>
+              <button class="btn ghost mini" id="hpCopyTx">复制带中文注释</button>
+              <button class="btn ghost mini" id="hpDown">下载 .txt</button>
+            </div>
+            <p class="small" id="hpTip">表型驱动分析通常需要 5 条以上、且跨多个系统的术语；只有 1–2 条时匹配效力很弱。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-h"><h3>基因速查</h3><span class="no">ENSEMBL REST</span></div>
+      <div class="tool-b">
+        <p class="desc">输入基因符号，拿到染色体位置、Ensembl ID、转录本与六个常用外链。</p>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="geneIn" placeholder="FBN1 / DMD / CFTR" spellcheck="false" style="text-transform:uppercase">
+          <button class="btn" id="geneGo" style="white-space:nowrap">查询</button>
+        </div>
+        <div class="out" id="geneOut"><span class="k">等待查询。基因符号按 HGNC 规范大写。</span></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-h"><h3>变异速查</h3><span class="no">ENSEMBL VARIATION</span></div>
+      <div class="tool-b">
+        <p class="desc">输入 dbSNP 编号，看位置、临床意义与最严重后果。</p>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="varIn" placeholder="rs113993960" spellcheck="false">
+          <button class="btn" id="varGo" style="white-space:nowrap">查询</button>
+        </div>
+        <div class="out" id="varOut"><span class="k">输入 rsID 查询。临床意义来自 ClinVar 汇总，冲突时以原始提交为准。</span></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-h"><h3>数据集检索式</h3><span class="no">GEO · SRA · ENA</span></div>
+      <div class="tool-b">
+        <p class="desc">一个关键词，同时生成六个数据仓库的检索链接。</p>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="dsIn" placeholder="Marfan syndrome 或 FBN1" spellcheck="false">
+          <button class="btn" id="dsGo" style="white-space:nowrap">生成</button>
+        </div>
+        <div class="out" id="dsOut"><span class="k">英文病名或基因符号效果最好。</span></div>
+      </div>
+    </div>
+
+    <div class="tool full">
+      <div class="tool-h"><h3>批量基因注释与 BED 导出</h3><span class="no">ENSEMBL · GRCh38</span></div>
+      <div class="tool-b">
+        <p class="desc">粘贴一组候选基因（每行一个或逗号分隔，最多 60 个），一次取回 GRCh38 坐标、Ensembl ID 与基因类型。可导出 panel 设计用的 BED 或表格软件可读的 CSV——省掉手工去 Ensembl 一个个查的半小时。</p>
+        <textarea id="bgIn" rows="4" spellcheck="false" placeholder="FBN1&#10;TGFBR2&#10;COL3A1&#10;或：FBN1, TGFBR2, COL3A1"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn" id="bgGo">批量查询</button>
+          <button class="btn ghost mini" id="bgCsv">导出 CSV</button>
+          <button class="btn ghost mini" id="bgBed">导出 BED</button>
+          <span class="small" id="bgStatus">未查询。BED 为 0-based 半开区间，可直接喂给 IGV、bedtools 或 panel 设计工具。</span>
+        </div>
+        <div id="bgOut"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note" style="margin:-12px 0 30px;line-height:1.85">读结果前先记住三条：<br>
+    · <b>坐标</b> —— 来自 Ensembl GRCh38，换版本会变，正式分析前核对版本号；<br>
+    · <b>临床意义</b> —— ClinVar 汇总，提交者之间常相互冲突，“致病”不等于确诊，“意义未明”也不等于没事；<br>
+    · <b>BED</b> —— 0-based 半开区间，与 VCF 的 1-based 差一个碱基，混用会整体偏一格。
+  </div>
+  <div class="grp-title">A · 测序与表达数据仓库 —— 找"别人测过的数据"</div>
+  <div class="tw" style="margin-bottom:28px">
+    <table>
+      <thead>
+        <tr><th style="width:17%">资源</th><th style="width:15%">机构 / 地区</th><th style="width:16%">存什么</th><th style="width:10%">开放度</th><th>适合找什么</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name"><a href="https://www.ncbi.nlm.nih.gov/geo/" target="_blank" rel="noopener">GEO</a></td>
+          <td class="small">NCBI · 美国</td>
+          <td>表达谱、芯片、RNA-seq 的元数据</td>
+          <td><span class="tag y">公开</span></td>
+          <td><b>做差异表达首选</b>。罕见病样本多以「疾病组 vs 对照组的组织或外周血」形式存在，条目号形如 GSE123456。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.ncbi.nlm.nih.gov/sra/" target="_blank" rel="noopener">SRA</a></td>
+          <td class="small">NCBI · 美国</td>
+          <td>原始测序读段（fastq）</td>
+          <td><span class="tag y">公开</span><span class="tag">受控</span></td>
+          <td>要自己跑比对、变异 calling、定量时，从这里下原始数据。编号形如 SRR1234567，可用 SRA Toolkit 拉取。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.ebi.ac.uk/ena/browser/home" target="_blank" rel="noopener">ENA</a></td>
+          <td class="small">EBI · 欧洲</td>
+          <td>原始序列与组装</td>
+          <td><span class="tag y">公开</span></td>
+          <td>与 SRA 互为镜像，欧洲线路下载往往更快。编号形如 ERR / PRJEB。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.ebi.ac.uk/biostudies/arrayexpress" target="_blank" rel="noopener">ArrayExpress / BioStudies</a></td>
+          <td class="small">EBI · 欧洲</td>
+          <td>芯片与表达数据集</td>
+          <td><span class="tag y">公开</span></td>
+          <td>GEO 的欧洲对应库，编号形如 E-MTAB。较老的芯片研究常只在这里有完整注释。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.ncbi.nlm.nih.gov/gap/" target="_blank" rel="noopener">dbGaP</a></td>
+          <td class="small">NCBI · 美国</td>
+          <td>带表型的个体级基因型</td>
+          <td><span class="tag z">需申请</span></td>
+          <td>有临床表型、有随访的大队列。<b>受控访问</b>，需机构签署数据使用协议（DUA），审批周期以周计。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://ega-archive.org/" target="_blank" rel="noopener">EGA</a></td>
+          <td class="small">EBI · 欧洲</td>
+          <td>受控访问的人类基因组数据</td>
+          <td><span class="tag z">需申请</span></td>
+          <td>欧洲的受控数据仓库，需数据访问委员会（DAC）批准。全基因组与全外显子项目较多。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://ngdc.cncb.ac.cn/gsa/" target="_blank" rel="noopener">GSA</a></td>
+          <td class="small">国家基因组科学数据中心 · 中国</td>
+          <td>测序数据与组装</td>
+          <td><span class="tag y">公开</span><span class="tag">受控</span></td>
+          <td><b>中国团队提交的数据多在这里</b>，包括中国人队列与本土病种研究。编号形如 CRA。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://db.cngb.org/" target="_blank" rel="noopener">CNGBdb</a></td>
+          <td class="small">国家基因库 · 中国深圳</td>
+          <td>序列、样本与变异</td>
+          <td><span class="tag y">公开</span><span class="tag">受控</span></td>
+          <td>国内另一套数据基础设施，部分罕见病队列与CNGB项目只在此归档。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://gtexportal.org/" target="_blank" rel="noopener">GTEx</a></td>
+          <td class="small">Broad / NIH · 美国</td>
+          <td>多组织表达与 eQTL</td>
+          <td><span class="tag y">公开</span></td>
+          <td>判断一个基因在哪些正常组织表达、有无表达数量性状位点。做机制推断时用来建立"该基因在哪起作用"的基线。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://cellxgene.cziscience.com/" target="_blank" rel="noopener">CELLxGENE</a></td>
+          <td class="small">CZI · 美国</td>
+          <td>单细胞转录组</td>
+          <td><span class="tag y">公开</span></td>
+          <td>按细胞类型看基因表达。<b>可在网页里直接可视化</b>，不必下载。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.proteinatlas.org/" target="_blank" rel="noopener">Human Protein Atlas</a></td>
+          <td class="small">KTH · 瑞典</td>
+          <td>蛋白表达与亚细胞定位</td>
+          <td><span class="tag y">公开</span></td>
+          <td>基因对应的蛋白在哪些组织、哪个细胞器。做免疫组化前先看这里，能省掉不少试错。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 变异与基因组 -->
+  <div class="grp-title">B · 基因组浏览器与变异资源 —— 定位"这个位点在哪儿"</div>
+  <div class="tw" style="margin-bottom:28px">
+    <table>
+      <thead>
+        <tr><th style="width:17%">资源</th><th style="width:15%">机构</th><th style="width:16%">能做什么</th><th style="width:10%">开放度</th><th>什么时候用</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name"><a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl</a></td>
+          <td class="small">EBI / EMBL</td>
+          <td>基因结构、转录本、变异、比较基因组</td>
+          <td><span class="tag y">公开</span></td>
+          <td>查转录本编号（ENST）与基因坐标的基准库。<b>REST API 开放跨域</b>，本页的两个工具就调它。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://genome.ucsc.edu/" target="_blank" rel="noopener">UCSC Genome Browser</a></td>
+          <td class="small">UC Santa Cruz</td>
+          <td>可视化基因组轨道</td>
+          <td><span class="tag y">公开</span></td>
+          <td>把基因、保守性、调控元件、变异放在同一条坐标轴上看。截图写文章时最常用的图源。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://igv.org/app/" target="_blank" rel="noopener">IGV Web</a></td>
+          <td class="small">Broad 研究所</td>
+          <td>在浏览器里看 BAM / VCF / bigWig</td>
+          <td><span class="tag y">公开</span></td>
+          <td>手里有自己的测序结果，想直接看比对情况与覆盖度。本地版 IGV 支持更大文件。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomAD</a></td>
+          <td class="small">Broad 研究所</td>
+          <td>人群等位基因频率</td>
+          <td><span class="tag y">公开</span></td>
+          <td><b>判断变异致病性的第一道筛子</b>：致病位点通常频率极低或为零。可查东亚人群特异性频率。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener">ClinVar</a></td>
+          <td class="small">NCBI</td>
+          <td>变异-临床意义-提交者</td>
+          <td><span class="tag y">公开</span></td>
+          <td>看某个位点被多少家实验室判为致病。<b>务必看评审状态</b>，单一提交的"致病"不能当结论。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.ncbi.nlm.nih.gov/snp/" target="_blank" rel="noopener">dbSNP</a></td>
+          <td class="small">NCBI</td>
+          <td>变异编号与基础注释</td>
+          <td><span class="tag y">公开</span></td>
+          <td>rsID 的注册中心。拿到一个 rs 号，先在这里确认它对应哪个位置、哪些等位基因。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.deciphergenomics.org/" target="_blank" rel="noopener">DECIPHER</a></td>
+          <td class="small">Sanger 研究所 · 英国</td>
+          <td>CNV 与表型的对应</td>
+          <td><span class="tag y">公开</span></td>
+          <td>做过 CMA / CNV-seq，拿到一段缺失或重复，来这里比对相似片段与表型。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.lovd.nl/3.0/home" target="_blank" rel="noopener">LOVD</a></td>
+          <td class="small">Leiden 大学 · 荷兰</td>
+          <td>按基因分开的位点专用库</td>
+          <td><span class="tag y">公开</span></td>
+          <td>ClinVar 未收录的罕见位点，常能在对应基因的 LSDB 里找到。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://mutalyzer.nl/" target="_blank" rel="noopener">Mutalyzer</a></td>
+          <td class="small">Leiden 大学医学中心</td>
+          <td>HGVS 命名校验与重命名</td>
+          <td><span class="tag y">公开</span></td>
+          <td>手里一个变异描述不确定写得对不对，粘进去让它按参考序列重算一遍。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://variantvalidator.org/" target="_blank" rel="noopener">VariantValidator</a></td>
+          <td class="small">国际协作项目</td>
+          <td>跨转录本验证与规范化</td>
+          <td><span class="tag y">公开</span></td>
+          <td>同一变异在不同转录本上写法不同，投稿前用它统一。支持批量。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 未确诊与共享 -->
+  <div class="grp-title">C · 未确诊与数据共享 —— "这个变异只有我家有"怎么办</div>
+  <div class="tw" style="margin-bottom:26px">
+    <table>
+      <thead>
+        <tr><th style="width:17%">平台</th><th style="width:15%">性质</th><th style="width:16%">做什么</th><th style="width:10%">门槛</th><th>适用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name"><a href="https://genematcher.org/" target="_blank" rel="noopener">GeneMatcher</a></td>
+          <td class="small">匹配平台</td>
+          <td>按基因 + 表型找相同变异的研究者</td>
+          <td><span class="tag z">需注册</span></td>
+          <td>手里有个候选基因或 VUS，想找有没有别的家系——这是最常用的起点。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://www.matchmakerexchange.org/" target="_blank" rel="noopener">Matchmaker Exchange</a></td>
+          <td class="small">联邦网络</td>
+          <td>把查询同时转发到多个匹配库</td>
+          <td><span class="tag z">经机构接入</span></td>
+          <td>GeneMatcher / PhenomeCentral / DECIPHER 等多个库的联合入口，通常由临床遗传团队提交。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://phenomecentral.org/" target="_blank" rel="noopener">PhenomeCentral</a></td>
+          <td class="small">表型匹配</td>
+          <td>以 HPO 表型为索引匹配病例</td>
+          <td><span class="tag z">需注册</span></td>
+          <td>表型描述清楚、但基因未明的病例，用 HPO 术语做匹配。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://undiagnosed.hms.harvard.edu/" target="_blank" rel="noopener">UDN</a></td>
+          <td class="small">美国 NIH 项目</td>
+          <td>未确诊疾病网络</td>
+          <td><span class="tag n">限美国</span></td>
+          <td>长期未确诊的疑难病例。中国大陆患者不适用，仅作流程参考。</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="https://rd-connect.eu/" target="_blank" rel="noopener">RD-Connect</a></td>
+          <td class="small">欧盟基础设施</td>
+          <td>罕见病数据整合与共享平台</td>
+          <td><span class="tag z">分级授权</span></td>
+          <td>把基因组、生物样本与临床数据关联的欧洲基础设施，做多组学整合时可参考其数据模型。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">本页所有工具只做<b>检索与信息呈现</b>，不做序列比对、变异 calling、致病性判定或统计检验——那些需要在自己的分析环境里完成。工具返回的结果均为 Ensembl 实时数据，本站不缓存、不存储。涉及人类受控数据（dbGaP / EGA / GSA 受控部分）的下载与使用，须遵守相应的数据使用协议与伦理审批要求。</p>
+
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · Ensembl · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/hp-zh.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/bio.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

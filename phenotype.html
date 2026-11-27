@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>表型谱浏览器 · 罕见病数据导航</title>
+<meta name="description" content="输入 OMIM 或 ORPHA 编号，实时从 HPO 官方接口获取疾病表型谱，按解剖系统分组并标注文献报告频率。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="search.html">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html">对照表</a></li>
+      <li><a href="phenotype.html" class="active">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html">生信</a></li>
+      <li><a href="about.html">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / <b>表型谱浏览器</b></div>
+    <h1><span class="num">04</span>表型谱浏览器<span class="nav-tag" style="font-size:10px;color:var(--gold);border:1px solid currentColor;border-radius:2px;padding:0 4px;margin-left:6px;font-family:var(--mono);letter-spacing:.06em">LIVE</span></h1>
+    <p>数据不落本站，每次打开都从 HPO 官方接口现取</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="phenotype">
+<p class="lead">这一块是本站唯一"活的"部分：输入 <b>OMIM 编号</b> 或 <b>ORPHA 编号</b>，浏览器直接向人类表型本体（HPO）的公开接口请求该病的表型谱，按 13 个解剖系统分组，并给出每个表型的文献报告频率。数据来源标注到 PMID，本站不存储、不改写。</p>
+
+  <div class="tool full" style="margin-bottom:0">
+    <div class="tool-h">
+      <h3>HPO 疾病表型注释</h3>
+      <span class="no">POWERED BY ontology.jax.org · 公开 API</span>
+    </div>
+    <div class="tool-b">
+      <div class="row3">
+        <div>
+          <label class="fl">疾病编号</label>
+          <input type="text" id="phInput" placeholder="OMIM:154700 或 ORPHA:558 或 154700" spellcheck="false">
+        </div>
+        <div>
+          <label class="fl">前缀（纯数字时生效）</label>
+          <select id="phPrefix">
+            <option value="OMIM">OMIM（6 位数字）</option>
+            <option value="ORPHA">ORPHA（1–6 位数字）</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px">
+          <button class="btn" id="phGo" style="flex:1">获取表型谱</button>
+        </div>
+      </div>
+      <div class="search-hint" style="padding:0;gap:8px">
+        <span class="small">试试：</span>
+        <span class="chip" data-ph="OMIM:154700">OMIM:154700 马方</span>
+        <span class="chip" data-ph="OMIM:253300">OMIM:253300 SMA</span>
+        <span class="chip" data-ph="ORPHA:558">ORPHA:558</span>
+        <span class="chip" data-ph="OMIM:162200">OMIM:162200 NF1</span>
+      </div>
+      <div id="phOut"><div class="empty" style="padding:22px">输入编号后获取。首次请求约 1–3 秒。</div></div>
+      <p class="note">频率栏如显示 <code>124/197</code>，表示该文献报告的 197 例中有 124 例出现此表型（约 63%）。显示为空表示原始记录未给出频率，不代表罕见。表型术语为 HPO 英文标准词，可对照 <a href="https://hpo.jax.org/" target="_blank" rel="noopener">HPO 中文翻译文件</a> 理解。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/hp-zh.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/phenotype.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

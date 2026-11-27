@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用说明与边界 · 罕见病数据导航</title>
+<meta name="description" content="这一页写清楚本站不做什么，比写它能做什么更重要">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="search.html">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html">对照表</a></li>
+      <li><a href="phenotype.html">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html">生信</a></li>
+      <li><a href="about.html" class="active">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / <b>使用说明与边界</b></div>
+    <h1><span class="num">08</span>使用说明与边界</h1>
+    <p>这一页写清楚本站不做什么，比写它能做什么更重要</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="about">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+    <div>
+      <h3 style="font-size:17px;margin-bottom:10px">它是什么</h3>
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.85">
+        一个<b>纯前端的中文检索层</b>。所有疾病、基因、变异、表型信息都留在原始数据库里，由那些机构维护、更新、署名。本站只负责四件事：把中文翻成检索词、把散落的入口收在一页、把几个常用换算做成能按的按钮、把基因与变异坐标交给 Ensembl 实时解析。
+      </p>
+      <div class="kv" style="margin-top:14px">
+        <div class="k">数据存储</div><div class="v">无。服务器不存在，本站是一个静态文件</div>
+        <div class="k">网络请求</div><div class="v">仅 4 处（HPO 表型谱与术语、Ensembl 基因与变异、检索台的 MyGene / MyDisease 概览），全部直连机构接口</div>
+        <div class="k">跟踪与统计</div><div class="v">无 Cookie、无埋点、无第三方脚本</div>
+        <div class="k">本地存储</div><div class="v">仅两项：就诊清单的勾选状态、生信页的表型清单（都可用浏览器设置清除）</div>
+        <div class="k">首次发布</div><div class="v">2026-11-27</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:17px;margin-bottom:10px">它不是什么</h3>
+      <ul style="font-size:13.5px;color:var(--ink-2);line-height:1.9;padding-left:18px">
+        <li><b style="color:var(--red)">不是诊断工具。</b>任何症状、表型、变异信息都不能替代临床诊断。</li>
+        <li><b style="color:var(--red)">不是知识库。</b>不产出、不复述、不改编任何医学结论。看到的所有内容都来自外部源，请以原始出处为准。</li>
+        <li><b style="color:var(--red)">不是患者登记系统。</b>不收集、不存储任何个人信息与病例资料。</li>
+        <li><b style="color:var(--red)">不是用药参考。</b>不提供剂量、适应证、超说明书用药建议。</li>
+      </ul>
+      <div class="disclaim" style="margin-top:16px">
+        <b>医疗免责声明：</b>本站内容仅供医学信息检索与学习参考，不构成医疗建议、诊断或治疗方案。罕见病的诊断与治疗须由具备资质的医疗机构与专科医师完成。如出现急症表现，请立即就医或拨打急救电话。因使用本站链接所指向的第三方内容产生的任何后果，本站不承担责任。
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;border:1px solid var(--line);background:#fff">
+    <div class="tool-h"><h3 style="font-size:15px">数据来源一览（本页引用的具体出处）</h3></div>
+    <div class="tool-b" style="gap:6px">
+      <p style="font-size:12.5px;color:var(--ink-2);line-height:1.8">
+        ① 中国罕见病目录 207 种（121 + 86）：国家卫生健康委等，2018-05 / 2023-09，国卫医政发〔2023〕26号。<br>
+        ② 累计登记约 78 万例：国家卫健委 2023 年中国罕见病大会披露。<br>
+        ③ 90 余种罕见病用药纳入医保、2025 年新增 13 种：国家医保局 2024 年目录调整结果，2025-01-01 施行。<br>
+        ④ 86 个病种诊疗指南（2025 年版）：国家卫健委办公厅，2025-07-10 公布。<br>
+        ⑤ 《罕见病目录制订工作程序（2026 年版）》：国家卫健委、国家中医药局，2026-11 修订。<br>
+        ⑥ Orphanet 收录 6,659 个疾病、4,607 个基因、8,551 个专家中心：orpha.net 首页统计（2026-11 抓取）。<br>
+        ⑦ 罕见病定义（欧盟）：患病率不高于 1/2,000 的疾病，依据欧盟孤儿药法规 (EC) No 141/2000。<br>
+        ⑧ 人口基数 14.08 亿：国家统计局 2024 年末全国人口 140828 万人。<br>
+        ⑨ 表型谱与 HP 编号：HPO 官方 API（ontology.jax.org），实时请求，不缓存。<br>
+        ⑩ 检索词对照表：中文名取国家卫健委两批目录原文；目录外病种的中英文名取自 Orphanet 与 OMIM 的条目名称，基因符号按 HGNC 规范书写。该表<b>仅用于检索词转换</b>，不含任何临床描述、患病率或数据值。<br>
+        ⑪ HPO 中文译名 18,988 条：HPO 官方发布的 <code>hp-zh</code> 翻译文件（Babelon 格式），仅取其中审定状态为 OFFICIAL 的条目，用于表型名称与 HP 编号的中文显示。<br>
+        ⑫ 基因与变异坐标：Ensembl REST API（rest.ensembl.org），实时查询 GRCh38 位置、Ensembl 基因 / 转录本 ID、变异类型、最重后果与临床意义。本站不缓存这些结果，也不对其做任何判读。<br>
+        ⑬ 生信分析页的 26 个入口：GEO、SRA、ENA、ArrayExpress / BioStudies、dbGaP、EGA、GSA、CNGBdb、GTEx、CELLxGENE、Human Protein Atlas、Ensembl、UCSC、IGV Web、gnomAD、ClinVar、dbSNP、DECIPHER、LOVD、Mutalyzer、VariantValidator、GeneMatcher、Matchmaker Exchange、PhenomeCentral、UDN、RD-Connect。本站只生成检索式与深链，<b>不代理下载、不镜像、不重分发</b>任何原始数据；受控访问库（dbGaP / EGA / GSA）须按各库规定自行申请权限。<br>
+        ⑭ 检索台的实时概览：基因部分取 MyGene.info（NCBI Gene 的摘要与基因组位置、OMIM 基因号、HGNC），疾病部分取 MyDisease.info（MONDO 本体的名称、定义与同义名，以及 OMIM / Orphanet / GARD / MeSH / ICD-10 交叉编号），再据此生成<b>精确深链</b>而非搜索式链接。两者都是 Biothings 项目维护的公开接口，返回内容未经本站改写。<br>
+        ⑮ 生信页的 BED / CSV 导出：坐标由 Ensembl REST 实时取回，BED 按 0-based 半开区间转换。文件在浏览器内生成并直接下载，<b>不上传、不留存</b>；随 Ensembl 版本更新，坐标可能变化，正式分析前请核对版本号。
+      </p>
+    </div>
+  </div>
+  <div style="margin-top:28px;border:1px solid var(--line);background:#fff">
+    <div class="tool-h"><h3 style="font-size:15px">术语与缩写（读本站和原库时都会遇到）</h3></div>
+    <div class="tool-b">
+      <dl class="gloss">
+        <dt>ORPHAcode</dt><dd>Orphanet 给每个罕见病分配的编号。写检索式时<b>必须带 ORPHA 前缀</b>，否则一串数字无法判断是 Orphanet 还是 OMIM。</dd>
+        <dt>MIM 编号</dt><dd>OMIM 的 6 位编号，可能指一个基因，也可能指一个表型。同一个数字在不同库里的含义未必相同，看到 6 位数先确认它指的是什么。</dd>
+        <dt>HP:xxxxxxx</dt><dd>人类表型本体的术语编号，7 位数字。它是给「症状」编码用的，不是给疾病编码用的。</dd>
+        <dt>MONDO</dt><dd>疾病本体，把 OMIM、Orphanet、DO 等来源的同一疾病合并成一条并保留交叉编号。本站用它把中文病名转成各库的精确入口。</dd>
+        <dt>HGNC</dt><dd>基因命名的权威机构。基因符号以它为准——同一个基因在不同文献里写法不一致时，认这一家。</dd>
+        <dt>HGVS</dt><dd>变异书写的国际规范，形如 <code>c.1521_1523del</code>、<code>p.Phe508del</code>、<code>g.117559591del</code>。写错一个符号，检索结果就会指向另一个位点。</dd>
+        <dt>VUS</dt><dd>意义未明变异（variant of uncertain significance）。<b>不是「没事」</b>，只是现有证据不足以分级，随访中常被重分类。</dd>
+        <dt>ACMG / AMP 五级</dt><dd>致病变异判读的国际共识分级：致病、可能致病、意义未明、可能良性、良性。判读需要家系、表型与人群频率一起看。</dd>
+        <dt>WES / WGS</dt><dd>全外显子测序 / 全基因组测序。前者只看编码区（约 1–2% 基因组），便宜、覆盖深；后者包含内含子与结构变异。</dd>
+        <dt>SNV / indel / CNV</dt><dd>单核苷酸变异 / 小片段插入缺失 / 拷贝数变异。三者检测手段与解读路径都不同，不能互相替代。</dd>
+        <dt>MAF</dt><dd>次等位基因频率。判断一个变异是不是常见多态，先看人群频率——这是最容易被跳过、也最容易出错的一步。</dd>
+        <dt>BED</dt><dd>基因组区间格式，三列起：染色体、起点、终点。<b>0-based 半开区间</b>，与 VCF / HGVS 的 1-based 计数差一个碱基，混用会整体偏一格。</dd>
+        <dt>GSE / SRR / CRA</dt><dd>分别是 GEO 数据集、SRA 单条测序、GSA 项目在各自库里的编号前缀。看到编号前缀就知道数据在哪家。</dd>
+        <dt>受控访问</dt><dd>dbGaP、EGA、GSA 的部分人类数据不公开下载，需提交数据使用申请并通过伦理与数据访问委员会审批。</dd>
+        <dt>表型驱动分析</dt><dd>用一组 HPO 术语反推候选基因（Exomiser、LIRICAL 等）。本站的表型清单构建器就是为这类工具准备输入。</dd>
+        <dt>先证者</dt><dd>proband，一个家系中第一个被发现并就诊的患者。家系描述里的「先证者」通常就是索引病例。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/nav.js"></script>
+</body>
+</html>

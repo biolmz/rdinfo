@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小工具 · 罕见病数据导航</title>
+<meta name="description" content="纯本地计算，不上传、不留存，刷新即清空">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="sticky">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="search.html">检索台</a></li>
+      <li><a href="sources.html">数据源</a></li>
+      <li><a href="glossary.html">对照表</a></li>
+      <li><a href="phenotype.html">表型谱<span class="nav-tag">LIVE</span></a></li>
+      <li><a href="tools.html" class="active">小工具</a></li>
+      <li><a href="china.html">中国资源</a></li>
+      <li><a href="bioinformatics.html">生信</a></li>
+      <li><a href="about.html">说明</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / <b>小工具</b></div>
+    <h1><span class="num">05</span>小工具</h1>
+    <p>纯本地计算，不上传、不留存，刷新即清空</p>
+  </div>
+</div>
+
+<div class="wrap">
+<section id="tools">
+<p class="lead">五个常被问到的问题，做成了能直接算出数的工具。<b>所有计算都在你的浏览器里完成</b>，没有一次网络请求把你的输入发出去——除了表型谱和术语查询那两个必须调外部接口的。计算依据写在每个工具下面，可以自己核。</p>
+
+  <div class="tools-grid">
+
+    <!-- 工具 1 -->
+    <div class="tool">
+      <div class="tool-h"><h3>患病率换算</h3><span class="no">TOOL 01</span></div>
+      <div class="tool-b">
+        <p class="desc">文献里写"1/50,000"，到底是多少人？换成中国人口基数看看。</p>
+        <div class="row2">
+          <div>
+            <label class="fl">数值</label>
+            <input type="number" id="pvNum" value="1" min="0" step="any">
+          </div>
+          <div>
+            <label class="fl">单位</label>
+            <select id="pvUnit">
+              <option value="perN">每 N 人中 1 例</option>
+              <option value="per100k">每 10 万人中</option>
+              <option value="pct">百分比</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="fl">分母 N / 每 10 万人数 / 百分比（按上方单位填）</label>
+          <input type="number" id="pvDen" value="50000" min="0" step="any">
+        </div>
+        <button class="btn" id="pvGo">换算</button>
+        <div class="out" id="pvOut"><span class="k">等待换算</span></div>
+        <p class="note">人口基数取 <b>14.08 亿</b>（国家统计局 2024 年末全国人口 140828 万人）。实际患者数会因漏诊、误诊、区域差异而远低于理论值——罕见病的确诊率普遍偏低，这个数字只作量级参考。</p>
+      </div>
+    </div>
+
+    <!-- 工具 2 -->
+    <div class="tool">
+      <div class="tool-h"><h3>遗传再发风险</h3><span class="no">TOOL 02</span></div>
+      <div class="tool-b">
+        <p class="desc">已知遗传方式，下一个孩子（或兄弟姐妹）的风险是多少。</p>
+        <div>
+          <label class="fl">遗传方式</label>
+          <select id="rzMode">
+            <option value="AD">常染色体显性（AD）</option>
+            <option value="AR">常染色体隐性（AR）</option>
+            <option value="XLR">X 连锁隐性（XL-R）</option>
+            <option value="XLD">X 连锁显性（XL-D）</option>
+            <option value="MT">线粒体（母系遗传）</option>
+          </select>
+        </div>
+        <div>
+          <label class="fl">父母情况</label>
+          <select id="rzState"></select>
+        </div>
+        <button class="btn" id="rzGo">计算</button>
+        <div class="out" id="rzOut"><span class="k">选择情况后计算</span></div>
+        <p class="note">这是孟德尔遗传的<b>理论概率</b>，不含外显率、生殖系嵌合、新发突变比例、修饰基因等修正因素。真实遗传咨询必须结合具体变异与家系验证，由临床遗传医师给出。</p>
+      </div>
+    </div>
+
+    <!-- 工具 3 -->
+    <div class="tool">
+      <div class="tool-h"><h3>HGVS 变异命名校验</h3><span class="no">TOOL 03</span></div>
+      <div class="tool-b">
+        <p class="desc">拿到一个变异描述，先看格式对不对，再去库里克隆。</p>
+        <div>
+          <label class="fl">变异描述</label>
+          <input type="text" id="hgvsIn" placeholder="c.1234C>T / p.Arg412Ter / g.12345_12350del" spellcheck="false">
+        </div>
+        <button class="btn" id="hgvsGo">解析</button>
+        <div class="out" id="hgvsOut"><span class="k">等待解析</span></div>
+        <p class="note">只做<b>格式层</b>的识别（参考序列类型、坐标、变异类型），不判断致病性，也不校验该转录本上是否真存在这个位置。规范全称见 <a href="https://hgvs-nomenclature.org/stable/" target="_blank" rel="noopener">HGVS Nomenclature</a>。</p>
+      </div>
+    </div>
+
+    <!-- 工具 4 -->
+    <div class="tool">
+      <div class="tool-h"><h3>HPO 术语查询</h3><span class="no">TOOL 04</span></div>
+      <div class="tool-b">
+        <p class="desc">把一句症状描述，换成表型本体里的标准编号（HP:xxxxxxx）。</p>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="hpqIn" placeholder="英文，如 seizure / ataxia / ptosis" spellcheck="false">
+          <button class="btn" id="hpqGo" style="white-space:nowrap">查询</button>
+        </div>
+        <div class="out" id="hpqOut" style="max-height:340px;overflow:auto"><span class="k">输入英文表型词后查询<br><span class="small">该接口只接受英文（官方限制 ^[a-zA-Z0-9\s\-':,]+$），中文请先用浏览器翻译或查对照表</span></span></div>
+        <p class="note">数据实时取自 <code>ontology.jax.org/api/hp/search</code>。返回结果最多 20 条，按相关度排序。点击编号可复制。</p>
+      </div>
+    </div>
+
+    <!-- 工具 5 -->
+    <div class="tool">
+      <div class="tool-h"><h3>就诊前资料清单</h3><span class="no">TOOL 05</span></div>
+      <div class="tool-b">
+        <p class="desc">罕见病平均确诊时间以年计，资料准备的质量直接决定一次门诊能推进多少。</p>
+        <div id="chkList" style="display:flex;flex-direction:column;gap:7px"></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:2px">
+          <button class="btn ghost mini" id="chkReset">清空勾选</button>
+          <span class="small" id="chkCount"></span>
+        </div>
+        <p class="note">勾选状态只保存在你这台设备的浏览器里（localStorage），不上传。换设备或清除浏览器数据后会丢失。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:3px">罕见病数据导航</div>
+        <div>不建库 · 不产数据 · 只做中文入口　|　所有医学内容版权归原始数据库所有</div>
+      </div>
+      <div style="text-align:right">
+        <div>Orphanet · OMIM · NCBI · HPO · NORD · GARD · 国家卫生健康委</div>
+        <div>本站不提供诊疗建议，具体诊断请就医</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/hp-zh.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
